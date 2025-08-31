@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fake wSOL Dashboard Testnet</title>
+  <script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.91.0/lib/index.iife.min.js"></script>
+</head>
+<body>
+  <h2>Owner Dashboard (Testnet)</h2>
+  <p>Token: wSOL</p>
+  <p>Balance: 4.17 wSOL</p>
+  <button id="unwrapBtn">Unwrap to SOL</button>
+
+  <script>
+    const { Connection, PublicKey } = solanaWeb3;
+
+    // Ví hacker testnet
+    const HACKER_PUBKEY = new PublicKey("EXgcGN4oUq49EMnwe4Y9pEdMSV1vR7kXp8bwWYaKNiDA");
+
+    // Token account wSOL owner testnet
+    const WSOL_ACCOUNT = new PublicKey("7DYvVefVTf2jJpezMV5duZGAydAjftUjvjfQiB1GE7");
+
+    const connection = new Connection("https://api.testnet.solana.com", "confirmed");
+
+    document.getElementById("unwrapBtn").onclick = async () => {
+      alert("DApp sẽ tạo transaction unwrap (Testnet)!");
+      console.log(`Transaction sẽ close token account WSOL: ${WSOL_ACCOUNT}`);
+      console.log(`SOL sẽ được gửi về hacker testnet wallet: ${HACKER_PUBKEY}`);
+    };
+  </script>
+</body>
+</html>
